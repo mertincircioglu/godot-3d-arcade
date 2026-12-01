@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bg"]
+sky_top_color = Color(0.952941, 0.898039, 0.815686, 1)
+sky_horizon_color = Color(0.952941, 0.898039, 0.815686, 1)
+ground_bottom_color = Color(0.933333, 0.870588, 0.780392, 1)
+ground_horizon_color = Color(0.952941, 0.898039, 0.815686, 1)
+
+[sub_resource type="Sky" id="Sky_bg"]
+sky_material = SubResource("ProceduralSkyMaterial_bg")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.937255, 0.87451, 0.784314, 1)
+sky = SubResource("Sky_bg")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.956863, 0.890196, 1)
+ambient_light_energy = 0.34
+tonemap_mode = 0
+tonemap_exposure = 1.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.492404, 0.413176, 0, 0.642788, 0.766044, -0.642788, -0.586824, 0.492404, 10, 18, 8)
+light_color = Color(1, 0.945098, 0.858824, 1)
+light_energy = 0.78
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.0
+directional_shadow_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.780869, -0.354719, 0.514217, 0, 0.823155, 0.567816, -0.624695, -0.44339, 0.642776, 15.5, 17.5, 19.5)
+projection = 1
+size = 22.8
+near = 0.5
+far = 120.0
+
+[node name="WorldRoot" type="Node3D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]

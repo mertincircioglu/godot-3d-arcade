@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godot 3D Arcade — 4 Oynanabilir 3D Mini Oyun</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c222b;
+      --border: #2a323f;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --cta: #2ea44f;
+      --cta-hover: #36b95b;
+      --pill-bg: #21262d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      flex: 1;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand h1 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .brand p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 660px;
+    }
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .repo-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: #445063;
+      transform: translateY(-2px);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #090d13;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-row h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      flex: 1;
+    }
+    .keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .key {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #c9d1d9;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--cta);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+    .play-btn:hover { background: var(--cta-hover); }
+    .src-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .src-link:hover { color: var(--text); text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Godot 3D Arcade</h1>
+        <p>Godot 4.7 (GDScript, GL Compatibility) ve prosedürel WAV seslerle geliştirilmiş 4 adet 3D mini oyun — indirmeden doğrudan tarayıcıda oynayın.</p>
+      </div>
+      <a class="repo-btn" href="https://github.com/mertincircioglu/godot-3d-arcade" target="_blank" rel="noopener">GitHub Reposu ↗</a>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <a class="thumb" href="./sky-harbor-delivery/">
+          <img src="./assets/sky-harbor-delivery.png" alt="Sky Harbor Delivery ekran görüntüsü" loading="eager" />
+        </a>
+        <div class="body">
+          <div class="top-row">
+            <h2>Sky Harbor Delivery</h2>
+            <span class="tag">3 Bölüm • Cozy 3D</span>
+          </div>
+          <p class="desc">Gök limanında ahşap-turkuaz teknenle renk kodlu paketleri al, rüzgâr akımları ve yıldırım bulutları arasından eşleşen rıhtımlara yetiştir.</p>
+          <div class="keys">
+            <span class="key">WASD / Ok: Hareket</span>
+            <span class="key">Space: Paket Al/Bırak</span>
+            <span class="key">E: Teslim Et</span>
+            <span class="key">Esc: Duraklat</span>
+          </div>
+          <div class="actions">
+            <a class="play-btn" href="./sky-harbor-delivery/">▶ Tarayıcıda Oyna</a>
+            <a class="src-link" href="https://github.com/mertincircioglu/godot-3d-arcade/tree/main/games/sky-harbor-delivery" target="_blank" rel="noopener">Kaynak Kod</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="./orbit-fix-bot/">
+          <img src="./assets/orbit-fix-bot.png" alt="Orbit Fix Bot ekran görüntüsü" loading="eager" />
+        </a>
+        <div class="body">
+          <div class="top-row">
+            <h2>Orbit Fix Bot</h2>
+            <span class="tag">3 Dalga • Aksiyon 3D</span>
+          </div>
+          <p class="desc">Yörünge istasyonunda manyetik tamir botunu yönet; kriyo-pedde şarj ol, yayılan elektrik yangınlarını söndür ve meteor yağmuru altında panelleri kaynakla.</p>
+          <div class="keys">
+            <span class="key">WASD / Ok: Hareket</span>
+            <span class="key">Space: Söndür</span>
+            <span class="key">E: Kaynak / Onar</span>
+            <span class="key">Esc: Duraklat</span>
+          </div>
+          <div class="actions">
+            <a class="play-btn" href="./orbit-fix-bot/">▶ Tarayıcıda Oyna</a>
+            <a class="src-link" href="https://github.com/mertincircioglu/godot-3d-arcade/tree/main/games/orbit-fix-bot" target="_blank" rel="noopener">Kaynak Kod</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="./lumen-garden/">
+          <img src="./assets/lumen-garden.png" alt="Lumen Garden ekran görüntüsü" loading="eager" />
+        </a>
+        <div class="body">
+          <div class="top-row">
+            <h2>Lumen Garden</h2>
+            <span class="tag">3 Bulmaca • İzometrik 3D</span>
+          </div>
+          <p class="desc">Bahçe ruhuyla aynaları döndür, su savaklarını aç, gölge bulutları ve renkli prizmalardan güneş ışınını geçirerek 3 kristal çiçeği aynı anda canlandır.</p>
+          <div class="keys">
+            <span class="key">WASD / Ok: Hareket</span>
+            <span class="key">E: Ayna Döndür</span>
+            <span class="key">Space: Savak Aç/Kapat</span>
+            <span class="key">R / H / Esc</span>
+          </div>
+          <div class="actions">
+            <a class="play-btn" href="./lumen-garden/">▶ Tarayıcıda Oyna</a>
+            <a class="src-link" href="https://github.com/mertincircioglu/godot-3d-arcade/tree/main/games/lumen-garden" target="_blank" rel="noopener">Kaynak Kod</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="./rush-cafe-3d/">
+          <img src="./assets/rush-cafe-3d.png" alt="Rush Cafe 3D ekran görüntüsü" loading="eager" />
+        </a>
+        <div class="body">
+          <div class="top-row">
+            <h2>Rush Cafe 3D</h2>
+            <span class="tag">3 Gün • Arcade 3D</span>
+          </div>
+          <p class="desc">Pastel kafe tezgâhında Espresso, Latte, Kapuçino ve Pasta siparişlerini yetiştir; kombo &amp; bahşiş topla, fazla ürünleri çöp kutusuna bırak ve yükseltme seç.</p>
+          <div class="keys">
+            <span class="key">WASD / Ok: Hareket</span>
+            <span class="key">Space: Al / Servis / Çöp</span>
+            <span class="key">E: Demle</span>
+            <span class="key">Esc: Duraklat</span>
+          </div>
+          <div class="actions">
+            <a class="play-btn" href="./rush-cafe-3d/">▶ Tarayıcıda Oyna</a>
+            <a class="src-link" href="https://github.com/mertincircioglu/godot-3d-arcade/tree/main/games/rush-cafe-3d" target="_blank" rel="noopener">Kaynak Kod</a>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    Oyun içindeyken <strong>Esc</strong> ile duraklatıp <strong>Çıkış (Portal)</strong> düğmesiyle buraya geri dönebilirsiniz •
+    Godot 4.7.2 WebGL &amp; <a href="https://github.com/mertincircioglu/godot-3d-arcade/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+  </footer>
+</body>
+</html>
